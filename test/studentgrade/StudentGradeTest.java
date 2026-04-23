@@ -1,31 +1,30 @@
 package studentgrade;
 
 import junit.framework.TestCase;
-
-/* JUnit 3.8.1 */
-public class StudentGradeTest extends TestCase {
+// New imports for JUnit 5
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+// JUnit 5 Migration 
+public class StudentGradeTest  {
     
-    public StudentGradeTest(String testName) {
-        super(testName);
-    }
-
-    public void testGetGrade95() {
+    @Test //Mandatory annotation for every test method
+    public void GetGrade95() {
         System.out.println("getGrade 95");
         int mark = 95;
         String expResult = "A";
         String result = StudentGrade.getGrade(mark);
         assertEquals(expResult, result);
     }
-
-    public void testGetGrade85() {
+    @Test
+    public void GetGrade85() {
         System.out.println("getGrade 85");
         int mark = 85;
         String expResult = "B";
         String result = StudentGrade.getGrade(mark);
         assertEquals(expResult, result);
     }
-    
-    public void testGetGrade75() {
+    @Test
+    public void GetGrade75() {
         System.out.println("getGrade 85");
         int mark = 75;
         String expResult = "F";
